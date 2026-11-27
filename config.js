@@ -6,8 +6,8 @@ window.INVITATION = Object.freeze({
   venue: '大稻埕碼頭',
   venueNote: '詳細集合位置與登船資訊，將由主辦人另行通知。',
   dressCode: '全白服裝',
-  // 有 Google 表單等回覆連結時填入，留空時不顯示出席按鈕。
-  rsvpUrl: '',
+  // 同意參加按鈕會開啟 LINE 群組邀請頁。
+  rsvpUrl: 'https://line.me/ti/g/KyzazpFeNQ',
   // 未指定結束時間，因此行事曆只設定開始時間。
   description: '亞亞 × Danny × Jonathan 的遊艇生日趴。Dress Code：全白服裝。詳細集合位置與登船資訊，請洽主辦人。'
 });

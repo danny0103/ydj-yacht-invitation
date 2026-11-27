@@ -25,6 +25,53 @@
   document.addEventListener('visibilitychange', syncAmbientMotion);
   reduceMotion.addEventListener('change', syncAmbientMotion);
 
+  const crewDock = $('birthday-crew');
+  const crewMessage = $('crew-message');
+  const joinParty = $('join-party');
+  const crewPeople = [...crewDock.querySelectorAll('.crew-person')];
+  const scenes = [
+    { el: hero, name: 'hello', message: '嗨！三位壽星來接你了' },
+    { el: $('letter'), name: 'dance', message: '生日快樂！先跳一支舞' },
+    { el: $('details'), name: 'walk', message: '跟著我們，到碼頭集合' },
+    { el: $('dresscode'), name: 'style', message: '穿上全白，一起亮相' },
+    { el: document.querySelector('.closing'), name: 'cheer', message: '快到囉！一起加入派對' }
+  ];
+  let crewFrame = 0;
+  function renderCrew() {
+    crewFrame = 0;
+    if (!document.body.classList.contains('opened') || document.hidden) return;
+    const viewport = window.innerHeight;
+    const finaleRect = joinParty.getBoundingClientRect();
+    const atFinale = finaleRect.top < viewport * .88 && finaleRect.bottom > 0;
+    crewDock.classList.toggle('at-finale', atFinale);
+    joinParty.classList.toggle('in-view', atFinale);
+    let current = scenes[0];
+    for (const scene of scenes) {
+      if (scene.el.getBoundingClientRect().top <= viewport * .5) current = scene;
+    }
+    if (crewDock.dataset.scene !== current.name) {
+      crewDock.dataset.scene = current.name;
+      crewMessage.textContent = current.message;
+    }
+    if (reduceMotion.matches || atFinale) return;
+    const phase = window.scrollY / 110;
+    crewPeople.forEach((person, i) => {
+      person.style.setProperty('--travel-y', `${Math.sin(phase + i * 1.5) * 5}px`);
+      person.style.setProperty('--travel-angle', `${Math.cos(phase + i) * 3}deg`);
+    });
+  }
+  function scheduleCrew() {
+    if (!crewFrame) crewFrame = requestAnimationFrame(renderCrew);
+  }
+  window.addEventListener('scroll', scheduleCrew, { passive: true });
+  window.addEventListener('resize', scheduleCrew);
+  document.addEventListener('visibilitychange', () => {
+    document.body.classList.toggle('page-away', document.hidden);
+    scheduleCrew();
+  });
+  reduceMotion.addEventListener('change', scheduleCrew);
+  if ('ResizeObserver' in window) new ResizeObserver(scheduleCrew).observe(main);
+
   document.querySelectorAll('[data-text]').forEach(el => {
     const value = config[el.dataset.text];
     if (typeof value === 'string') el.textContent = value;
@@ -73,6 +120,7 @@
     main.removeAttribute('inert');
     main.removeAttribute('aria-hidden');
     document.body.classList.add('opened');
+    scheduleCrew();
     window.scrollTo({ top: 0, behavior: 'instant' });
     observeReveals();
     $('replay').focus({ preventScroll: true });
@@ -105,6 +153,7 @@
     main.setAttribute('inert', '');
     main.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('opened');
+    joinParty.classList.remove('in-view');
     syncAmbientMotion();
     window.scrollTo({ top: 0, behavior: 'instant' });
     openButton.disabled = false;
