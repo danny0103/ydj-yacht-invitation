@@ -151,7 +151,9 @@
     if (!/^https?:$/.test(location.protocol) || ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) {
       toast('網站上線後，就能分享這份邀請函連結。'); return;
     }
-    const url = new URL(location.href); url.hash = '';
+    const url = new URL(location.pathname, location.origin);
+    // A new share URL lets preview services fetch the corrected host names.
+    url.searchParams.set('share', '20261128');
     const data = { title: config.title, text: config.hosts + ' 邀請你一起上船！', url: url.href };
     try {
       if (navigator.share) await navigator.share(data);
