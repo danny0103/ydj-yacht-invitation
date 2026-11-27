@@ -10,6 +10,20 @@
   let timers = [];
   let toastTimer;
   let observer;
+  const hero = $('home');
+  let heroVisible = false;
+  function syncAmbientMotion() {
+    hero.classList.toggle('motion-active', heroVisible && document.body.classList.contains('opened') && !document.hidden && !reduceMotion.matches);
+  }
+  if ('IntersectionObserver' in window) {
+    const heroObserver = new IntersectionObserver(entries => {
+      heroVisible = entries[0].isIntersecting;
+      syncAmbientMotion();
+    });
+    heroObserver.observe(hero);
+  }
+  document.addEventListener('visibilitychange', syncAmbientMotion);
+  reduceMotion.addEventListener('change', syncAmbientMotion);
 
   document.querySelectorAll('[data-text]').forEach(el => {
     const value = config[el.dataset.text];
@@ -62,18 +76,21 @@
     window.scrollTo({ top: 0, behavior: 'instant' });
     observeReveals();
     $('replay').focus({ preventScroll: true });
+    syncAmbientMotion();
     opening = false;
   }
 
   openButton.addEventListener('click', () => {
     if (opening) return;
+    timers.forEach(clearTimeout);
+    timers = [];
     opening = true;
     openButton.disabled = true;
     if (reduceMotion.matches) { showInvitation(); return; }
     envelope.classList.add('unsealing');
-    timers.push(setTimeout(() => envelope.classList.add('unfolding'), 420));
-    timers.push(setTimeout(() => envelope.classList.add('releasing'), 1520));
-    timers.push(setTimeout(showInvitation, 2380));
+    timers.push(setTimeout(() => envelope.classList.add('unfolding'), 120));
+    timers.push(setTimeout(() => envelope.classList.add('releasing'), 500));
+    timers.push(setTimeout(showInvitation, 1100));
   });
 
   $('replay').addEventListener('click', () => {
@@ -88,6 +105,7 @@
     main.setAttribute('inert', '');
     main.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('opened');
+    syncAmbientMotion();
     window.scrollTo({ top: 0, behavior: 'instant' });
     openButton.disabled = false;
     opening = false;

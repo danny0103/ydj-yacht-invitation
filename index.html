@@ -4,20 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#eeedf3">
-  <meta name="description" content="牙牙 × Danny × Jonathan 邀請你：2027 年 1 月 9 日晚間 7 點，大稻埕碼頭，遊艇生日趴。Dress Code：全白。">
+  <meta name="description" content="亞亞 × Danny × Jonathan 邀請你：2027 年 1 月 9 日晚間 7 點，大稻埕碼頭，遊艇生日趴。Dress Code：全白。">
   <meta property="og:title" content="A Night on the Water｜遊艇生日邀請函">
-  <meta property="og:description" content="牙牙 × Danny × Jonathan · 2027.01.09 · 19:00 · 大稻埕碼頭 · ALL WHITE">
+  <meta property="og:description" content="亞亞 × Danny × Jonathan · 2027.01.09 · 19:00 · 大稻埕碼頭 · ALL WHITE">
   <title>A Night on the Water｜遊艇生日邀請函</title>
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css?v=2">
   <script src="./config.js" defer></script>
-  <script src="./app.js" defer></script>
+  <script src="./app.js?v=2" defer></script>
 </head>
 <body>
   <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <defs>
-      <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".12"/></feComponentTransfer><feBlend in="SourceGraphic" mode="multiply"/></filter>
-      <filter id="emboss"><feDropShadow dx="0" dy="1.2" stdDeviation=".4" flood-color="#fff" flood-opacity=".95"/><feDropShadow dx="0" dy="-1" stdDeviation=".6" flood-color="#8f8baf" flood-opacity=".35"/></filter>
       <symbol id="sprig" viewBox="0 0 110 220">
         <g fill="none" stroke="currentColor" stroke-width="1.2"><path d="M53 216C68 158 36 108 58 9M55 183Q28 171 18 140M57 159Q83 146 93 117M49 133Q26 123 13 91M50 105Q75 90 85 65M52 77Q31 60 28 34M55 49Q71 32 73 10"/></g>
         <g fill="currentColor" opacity=".66"><path d="M18 141Q-3 129 5 112Q27 118 18 141M26 156Q5 151 6 134Q26 137 26 156M37 172Q17 171 17 154Q37 153 37 172M92 118Q110 102 100 88Q79 95 92 118M83 137Q103 127 101 111Q79 118 83 137M68 153Q89 151 91 134Q71 131 68 153M13 92Q-2 77 4 62Q23 69 13 92M23 110Q3 102 4 87Q25 89 23 110M85 66Q100 48 91 34Q72 42 85 66M72 86Q94 78 91 61Q71 64 72 86M28 35Q10 23 16 9Q36 14 28 35M40 61Q19 54 21 38Q39 39 40 61M58 23Q48 8 60 0Q73 11 58 23M73 11Q83-2 91 5Q91 21 73 25"/></g>
@@ -29,19 +27,19 @@
   <div id="envelope" class="envelope" aria-label="尚未拆開的邀請函">
     <div class="envelope-inner">
       <div class="envelope-back"></div>
-      <div class="letter-peek" aria-hidden="true"><span>YOU'RE INVITED</span><svg><use href="#compass"/></svg><p>A night<br><em>to remember.</em></p></div>
+      <div class="letter-peek" aria-hidden="true"><span>YOU'RE INVITED</span><svg><use href="#compass"/></svg><p>Birthday<br><em>on board.</em></p></div>
       <div class="envelope-pocket"><div class="emboss-sprigs" aria-hidden="true"><svg><use href="#sprig"/></svg><svg><use href="#sprig"/></svg><svg><use href="#sprig"/></svg></div><div class="pocket-monogram" aria-hidden="true">Y<span>DJ</span></div></div>
       <div class="envelope-flap" aria-hidden="true"><div class="flap-face"><svg class="flap-ornament" viewBox="0 0 400 250"><g fill="none" stroke="currentColor"><path d="M-20 70Q200 400 420 70" stroke-width="1.5"/><path d="M-20 58Q200 382 420 58" stroke-width=".65" stroke-dasharray="1 4"/><path d="M-20 83Q200 413 420 83" stroke-width="1"/></g><g class="floral-border"></g></svg><svg class="flap-sprig"><use href="#sprig"/></svg></div></div>
       <button id="open-invitation" class="seal" aria-label="拆開遊艇生日邀請函"><span class="seal-rim"><svg><use href="#compass"/></svg><span class="seal-letters">YDJ</span></span></button>
-      <div class="cover-title"><span class="eyebrow">A LITTLE SOMETHING, JUST FOR YOU</span><h1>有一個夜晚，<br>想留給你。</h1></div>
-      <div class="cover-bottom"><p data-text="hosts">牙牙 · Danny · Jonathan</p><span class="cover-date" id="cover-date">09 JANUARY 2027</span><span class="open-hint">輕觸封蠟，打開邀請函</span></div>
+      <div class="cover-title"><span class="eyebrow">YOU ARE INVITED TO OUR BIRTHDAY</span><h1>這個生日，<br>邀你一起慶祝。</h1></div>
+      <div class="cover-bottom"><p data-text="hosts">亞亞 · Danny · Jonathan</p><span class="cover-date" id="cover-date">09 JANUARY 2027</span><span class="open-hint">輕觸封蠟，打開邀請函</span></div>
     </div>
   </div>
 
   <main id="invitation" inert aria-hidden="true">
     <header class="topbar"><a href="#home" aria-label="回到邀請函開頭">Y <span>/</span> D <span>/</span> J</a><button id="replay" type="button">重看開場 <span aria-hidden="true">↺</span></button></header>
     <section id="home" class="hero">
-      <div class="hero-top reveal"><span class="eyebrow">YOU ARE CORDIALLY INVITED</span><div class="hero-rule"></div><p class="hero-hosts" data-text="hosts">牙牙 · Danny · Jonathan</p></div>
+      <div class="hero-top reveal"><span class="eyebrow">YOU ARE CORDIALLY INVITED</span><div class="hero-rule"></div><p class="hero-hosts" data-text="hosts">亞亞 · Danny · Jonathan</p></div>
       <div class="hero-heading reveal"><h2>A Night<br><span>on the</span><br><em>Water.</em></h2><p class="hero-chinese" data-text="title">遊艇生日派對</p></div>
       <div class="seascape" aria-hidden="true">
         <div class="moon"></div><span class="star star-one">✧</span><span class="star star-two">✧</span><span class="star star-three">✦</span><div class="sea-haze"></div>
@@ -57,7 +55,7 @@
       <p class="eyebrow reveal">THREE BIRTHDAYS. ONE BEAUTIFUL NIGHT.</p>
       <h2 class="chinese-title reveal">把生日交給夜色，<br>把這一晚留給我們。</h2>
       <div class="letter-body reveal"><p>暫時離開岸上的日常，<br>讓城市的燈火，成為今晚的背景。</p><p>穿上你最喜歡的白色，<br>帶著好心情，一起上船。<br>這個生日，有你才完整。</p></div>
-      <p class="signature reveal" data-text="hosts">牙牙 · Danny · Jonathan</p>
+      <p class="signature reveal" data-text="hosts">亞亞 · Danny · Jonathan</p>
       <div class="fine-divider reveal"><span>✧</span></div>
     </section>
 
@@ -69,10 +67,13 @@
     </section>
 
     <section id="dresscode" class="dress-section section-space">
-      <div class="dress-frame reveal"><p class="eyebrow">THE DRESS CODE</p><h2>All <em>White.</em></h2><div class="swatches" aria-hidden="true"><span></span><span></span><span></span></div><h3>今晚，讓白色成為我們的默契。</h3><p>全白服裝，自在赴約。<br>把你喜歡的白，穿成自己的樣子。</p><span class="dress-footnote">WHITE ON WHITE · YOU MAKE IT YOURS</span></div>
+      <div class="dress-frame"><p class="eyebrow">THE DRESS CODE</p><h2>All <em>White.</em></h2><div class="swatches" aria-hidden="true"><span></span><span></span><span></span></div><h3>今晚，讓白色成為我們的默契。</h3><p>全白服裝，自在赴約。<br>把你喜歡的白，穿成自己的樣子。</p><figure class="outfit-guide">
+        <img src="./assets/white-outfits.jpg" width="900" height="1125" loading="lazy" decoding="async" alt="全白穿搭示意：左側女性穿白色緞面長禮服，右側男性穿白色西裝、白襯衫與白鞋。">
+        <figcaption><span><strong>白色禮服</strong>柔和緞面・俐落長裙</span><span><strong>白色西裝</strong>白色外套・同色長褲</span></figcaption>
+      </figure><p class="outfit-note">穿搭靈感參考，選擇讓你自在的全白造型。</p><span class="dress-footnote">WHITE ON WHITE · YOU MAKE IT YOURS</span></div>
     </section>
 
-    <section class="closing section-space"><svg class="small-compass reveal" aria-hidden="true"><use href="#compass"/></svg><p class="eyebrow reveal">THE NIGHT IS BETTER WITH YOU</p><h2 class="reveal">See you<br><em>on board.</em></h2><p class="reveal">等你上船，一起把這晚變成回憶。</p><div class="countdown-wrap reveal" id="countdown-wrap"><p id="countdown-label">距離我們的夜晚，還有</p><div id="countdown" class="countdown" role="timer" aria-label="派對倒數"><div><strong id="days">—</strong><span>天 DAYS</span></div><b>:</b><div><strong id="hours">—</strong><span>時 HRS</span></div><b>:</b><div><strong id="minutes">—</strong><span>分 MINS</span></div></div></div><a id="rsvp" class="button button-dark" hidden target="_blank" rel="noopener noreferrer">回覆出席</a><button id="share" class="share-button reveal">分享這份邀請</button><p class="host-footer" data-text="hosts">牙牙 · Danny · Jonathan</p><p class="footer-date">09 JAN 2027 · DADAOCHENG WHARF</p></section>
+    <section class="closing section-space"><svg class="small-compass reveal" aria-hidden="true"><use href="#compass"/></svg><p class="eyebrow reveal">THE NIGHT IS BETTER WITH YOU</p><h2 class="reveal">See you<br><em>on board.</em></h2><p class="reveal">等你上船，一起把這晚變成回憶。</p><div class="countdown-wrap reveal" id="countdown-wrap"><p id="countdown-label">距離我們的夜晚，還有</p><div id="countdown" class="countdown" role="timer" aria-label="派對倒數"><div><strong id="days">—</strong><span>天 DAYS</span></div><b>:</b><div><strong id="hours">—</strong><span>時 HRS</span></div><b>:</b><div><strong id="minutes">—</strong><span>分 MINS</span></div></div></div><a id="rsvp" class="button button-dark" hidden target="_blank" rel="noopener noreferrer">回覆出席</a><button id="share" class="share-button reveal">分享這份邀請</button><p class="host-footer" data-text="hosts">亞亞 · Danny · Jonathan</p><p class="footer-date">09 JAN 2027 · DADAOCHENG WHARF</p></section>
     <footer>SEA YOU SOON <span>✧</span> MADE FOR A NIGHT TO REMEMBER</footer>
   </main>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
