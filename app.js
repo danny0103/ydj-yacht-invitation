@@ -25,52 +25,52 @@
   document.addEventListener('visibilitychange', syncAmbientMotion);
   reduceMotion.addEventListener('change', syncAmbientMotion);
 
-  const crewDock = $('birthday-crew');
-  const crewMessage = $('crew-message');
   const joinParty = $('join-party');
-  const crewPeople = [...crewDock.querySelectorAll('.crew-person')];
-  const scenes = [
-    { el: hero, name: 'hello', message: '嗨！三位壽星來接你了' },
-    { el: $('letter'), name: 'dance', message: '生日快樂！先跳一支舞' },
-    { el: $('details'), name: 'walk', message: '跟著我們，到碼頭集合' },
-    { el: $('dresscode'), name: 'style', message: '穿上全白，一起亮相' },
-    { el: document.querySelector('.closing'), name: 'cheer', message: '快到囉！一起加入派對' }
-  ];
-  let crewFrame = 0;
+  const liftStage = document.querySelector('.crew-lift');
+  const joinButton = $('rsvp');
+  const actors = [...document.querySelectorAll('.scroll-actor')];
+  const timeline = window.CrewTimeline;
+  let crewFrame = 0, crewDirty = true, crewMetrics, crewPaths;
+  function measureCrew() {
+    const rect = main.getBoundingClientRect();
+    const top = rect.top + window.scrollY;
+    const localTop = el => el.getBoundingClientRect().top + window.scrollY - top;
+    const liftRect = liftStage.getBoundingClientRect();
+    const end = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    crewMetrics = {
+      width: rect.width, size: Math.min(88, rect.width * .18), viewport: window.innerHeight,
+      letter: localTop($('letter')), details: localTop($('details')),
+      dress: localTop($('dresscode')), closing: localTop(document.querySelector('.closing')),
+      liftY: localTop(liftStage), liftX: liftRect.left - rect.left, liftWidth: liftRect.width,
+      gather: Math.min(end - 320, localTop(joinParty) + top - window.innerHeight * .55), end
+    };
+    actors.forEach(actor => actor.style.width = `${crewMetrics.size}px`);
+    crewPaths = actors.map((_, i) => timeline.build(crewMetrics, i));
+    crewDirty = false;
+  }
   function renderCrew() {
     crewFrame = 0;
     if (!document.body.classList.contains('opened') || document.hidden) return;
-    const viewport = window.innerHeight;
-    const finaleRect = joinParty.getBoundingClientRect();
-    const atFinale = finaleRect.top < viewport * .88 && finaleRect.bottom > 0;
-    crewDock.classList.toggle('at-finale', atFinale);
-    joinParty.classList.toggle('in-view', atFinale);
-    let current = scenes[0];
-    for (const scene of scenes) {
-      if (scene.el.getBoundingClientRect().top <= viewport * .5) current = scene;
-    }
-    if (crewDock.dataset.scene !== current.name) {
-      crewDock.dataset.scene = current.name;
-      crewMessage.textContent = current.message;
-    }
-    if (reduceMotion.matches || atFinale) return;
-    const phase = window.scrollY / 110;
-    crewPeople.forEach((person, i) => {
-      person.style.setProperty('--travel-y', `${Math.sin(phase + i * 1.5) * 5}px`);
-      person.style.setProperty('--travel-angle', `${Math.cos(phase + i) * 3}deg`);
+    if (crewDirty) measureCrew();
+    const scroll = window.scrollY;
+    const lift = reduceMotion.matches ? 1 : timeline.ease(timeline.clamp((scroll - (crewMetrics.end - 145)) / 145));
+    joinButton.style.transform = `translateY(${(1 - lift) * 62}px)`;
+    joinParty.style.setProperty('--lift-progress', lift);
+    actors.forEach((actor, i) => {
+      const state = timeline.sample(crewPaths[i], reduceMotion.matches ? crewMetrics.end : scroll);
+      actor.style.transform = `translate3d(${state.x}px,${state.y}px,0) rotate(${state.angle}deg) scale(${state.scale})`;
+      actor.querySelector('.crew-sprite').style.backgroundPositionY = `${state.pose * 50}%`;
+      actor.dataset.action = state.mode;
     });
   }
-  function scheduleCrew() {
-    if (!crewFrame) crewFrame = requestAnimationFrame(renderCrew);
-  }
+  function scheduleCrew() { if (!crewFrame) crewFrame = requestAnimationFrame(renderCrew); }
+  function invalidateCrew() { crewDirty = true; scheduleCrew(); }
   window.addEventListener('scroll', scheduleCrew, { passive: true });
-  window.addEventListener('resize', scheduleCrew);
-  document.addEventListener('visibilitychange', () => {
-    document.body.classList.toggle('page-away', document.hidden);
-    scheduleCrew();
-  });
-  reduceMotion.addEventListener('change', scheduleCrew);
-  if ('ResizeObserver' in window) new ResizeObserver(scheduleCrew).observe(main);
+  window.addEventListener('resize', invalidateCrew);
+  document.addEventListener('visibilitychange', scheduleCrew);
+  reduceMotion.addEventListener('change', invalidateCrew);
+  if ('ResizeObserver' in window) new ResizeObserver(invalidateCrew).observe(main);
+  document.fonts?.ready.then(invalidateCrew);
 
   document.querySelectorAll('[data-text]').forEach(el => {
     const value = config[el.dataset.text];
@@ -88,7 +88,6 @@
     $('detail-date').textContent = parts.month + '.' + parts.day;
     const hour = Number(parts.hour);
     $('detail-time').textContent = (hour >= 18 ? '晚上 ' : hour >= 12 ? '下午 ' : '上午 ') + (hour % 12 || 12) + ':' + parts.minute;
-    document.querySelector('.footer-date').textContent = parts.day + ' ' + format({ month: 'short' }) + ' ' + parts.year + ' · ' + config.venue;
     document.title = 'A Night on the Water｜' + config.title;
   }
   $('map-link').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(config.venue);
@@ -120,7 +119,7 @@
     main.removeAttribute('inert');
     main.removeAttribute('aria-hidden');
     document.body.classList.add('opened');
-    scheduleCrew();
+    invalidateCrew();
     window.scrollTo({ top: 0, behavior: 'instant' });
     observeReveals();
     $('replay').focus({ preventScroll: true });
@@ -153,7 +152,7 @@
     main.setAttribute('inert', '');
     main.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('opened');
-    joinParty.classList.remove('in-view');
+
     syncAmbientMotion();
     window.scrollTo({ top: 0, behavior: 'instant' });
     openButton.disabled = false;
@@ -194,21 +193,6 @@
     const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//YDJ//Birthday Invitation//ZH-TW', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'BEGIN:VEVENT', 'UID:ydj-' + utcStamp(start) + '@invitation.local', 'DTSTAMP:' + utcStamp(new Date()), 'DTSTART:' + utcStamp(start), 'SUMMARY:' + icsEscape(config.hosts + '｜' + config.title), 'LOCATION:' + icsEscape(config.venue), 'DESCRIPTION:' + icsEscape(config.description), 'STATUS:CONFIRMED', 'END:VEVENT', 'END:VCALENDAR'];
     downloadFile('yacht-birthday-2027.ics', lines.map(foldLine).join('\r\n') + '\r\n', 'text/calendar;charset=utf-8');
     toast('行事曆檔已準備好，請開啟並儲存活動。');
-  });
-
-  $('share').addEventListener('click', async () => {
-    if (!/^https?:$/.test(location.protocol) || ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) {
-      toast('網站上線後，就能分享這份邀請函連結。'); return;
-    }
-    const url = new URL(location.pathname, location.origin);
-    // A new share URL lets preview services fetch the corrected host names.
-    url.searchParams.set('share', '20261128');
-    const data = { title: config.title, text: config.hosts + ' 邀請你一起上船！', url: url.href };
-    try {
-      if (navigator.share) await navigator.share(data);
-      else if (navigator.clipboard?.writeText) { await navigator.clipboard.writeText(url.href); toast('邀請函連結已複製。'); }
-      else toast('請從瀏覽器網址列複製邀請函連結。');
-    } catch (error) { if (error.name !== 'AbortError') toast('請從瀏覽器選單分享這份邀請函。'); }
   });
 
   function updateCountdown() {
