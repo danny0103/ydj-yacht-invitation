@@ -14,10 +14,11 @@
   <meta name="twitter:description" content="2027 年 1 月 9 日晚上 7 點，大稻埕碼頭。穿上全白，一起慶祝生日。">
   <title>A Night on the Water｜遊艇生日邀請函</title>
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./style.css?v=scroll-2">
-  <script src="./config.js?v=scroll-2" defer></script>
-  <script src="./scroll-crew.js?v=scroll-2" defer></script>
-  <script src="./app.js?v=scroll-2" defer></script>
+  <link rel="preload" as="image" href="./assets/crew-white-actions.webp">
+  <link rel="stylesheet" href="./style.css?v=story-3">
+  <script src="./config.js?v=story-3" defer></script>
+  <script src="./scroll-crew.js?v=story-3" defer></script>
+  <script src="./app.js?v=story-3" defer></script>
 </head>
 <body>
   <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -52,8 +53,8 @@
         <svg class="yacht" viewBox="0 0 560 280" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="hull" x2="0" y2="1"><stop stop-color="#fffef8"/><stop offset="1" stop-color="#afb5ca"/></linearGradient><linearGradient id="glass" x2="0" y2="1"><stop stop-color="#929cae"/><stop offset="1" stop-color="#47556e"/></linearGradient></defs><g stroke="#56617a" stroke-width="1.2" stroke-linejoin="round"><path fill="url(#hull)" d="M34 192L520 164Q479 218 425 234H105Q60 220 34 192Z"/><path fill="#f7f5ee" d="M88 180L115 139H304L355 182Z"/><path fill="#f7f5ee" d="M151 140L188 100H295L345 145Z"/><path fill="#f7f5ee" d="M192 98L218 83H286L311 102Z"/><path fill="url(#glass)" d="M197 106H287L323 138H167ZM123 146H289L328 177H102Z"/><path fill="none" d="M224 107V138M269 107L284 138M160 145L152 177M210 145V177M264 145L276 177" stroke="#f8f6ed" stroke-width="4"/><path fill="none" d="M284 82L273 49H254M273 49V26M265 62H293M98 184L486 162M359 177V151L479 143V167M386 150V174M422 147V172M451 145V169"/><path fill="#e1dfdb" d="M344 148H480L486 157L358 167Z"/><path fill="none" d="M69 208L470 193" stroke-width="3"/><g fill="#56617a"><ellipse cx="185" cy="210" rx="9" ry="3"/><ellipse cx="225" cy="210" rx="9" ry="3"/><ellipse cx="265" cy="209" rx="9" ry="3"/><ellipse cx="305" cy="207" rx="9" ry="3"/><ellipse cx="345" cy="205" rx="9" ry="3"/></g><path fill="none" d="M48 189V174H91M59 173V191M76 173V188"/><path fill="#eee9e4" d="M273 28Q286 25 294 34L274 41Z"/></g></svg>
         <div class="water"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="sea-caption">TAIPEI · AN EVENING AFLOAT</div>
       </div>
-      <div class="hero-date reveal"><span id="hero-month">JAN</span><strong id="hero-day">09</strong><span><span id="hero-year">2027</span><br><span id="hero-weekday">SATURDAY</span></span></div>
-      <a class="scroll-cue" href="#letter">邀你，一起上船<span></span></a>
+      <div class="hero-meetup"><div class="hero-date"><span id="hero-month">JAN</span><strong id="hero-day">09</strong><span><span id="hero-year">2027</span><br><span id="hero-weekday">SATURDAY</span></span></div>
+      <a class="scroll-cue" href="#letter">邀你，一起上船<span></span></a></div>
     </section>
 
     <section id="letter" class="letter-section section-space">
@@ -67,9 +68,9 @@
 
     <section id="details" class="details-section section-space">
       <p class="eyebrow reveal">THE RENDEZVOUS</p><h2 class="section-title reveal">Meet us <em>by the water.</em></h2>
-      <div class="date-block reveal"><div class="date-numbers"><span class="year-number" id="detail-year">2027</span><span id="detail-date">01.09</span></div><div class="date-time"><span id="detail-weekday">SATURDAY</span><strong id="detail-time">晚上 7:00</strong><span>台北時間 · GMT+8</span></div></div>
+      <div class="date-block"><div class="date-numbers"><span class="year-number" id="detail-year">2027</span><span id="detail-date">01.09</span></div><div class="date-time"><span id="detail-weekday">SATURDAY</span><strong id="detail-time">晚上 7:00</strong><span>台北時間 · GMT+8</span></div></div>
       <div class="venue-block reveal"><span class="mini-label">MEETING POINT</span><h3 data-text="venue">大稻埕碼頭</h3><p data-text="venueNote">詳細集合位置與登船資訊，將由主辦人另行通知。</p></div>
-      <div class="action-row reveal"><button class="button button-dark" id="calendar">加入行事曆</button><a class="button button-outline" id="map-link" href="https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E7%A8%BB%E5%9F%95%E7%A2%BC%E9%A0%AD" target="_blank" rel="noopener noreferrer">查看碼頭地圖</a></div>
+      <div class="action-row"><button class="button button-dark" id="calendar">加入行事曆</button><a class="button button-outline" id="map-link" href="https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E7%A8%BB%E5%9F%95%E7%A2%BC%E9%A0%AD" target="_blank" rel="noopener noreferrer">查看碼頭地圖</a></div>
     </section>
 
     <section id="dresscode" class="dress-section section-space">
@@ -91,7 +92,7 @@
       <p class="join-note">點擊後開啟 LINE 邀請頁，加入群組聊聊登船安排。</p>
     </section>
     <footer>SEA YOU SOON <span>✧</span> MADE FOR A NIGHT TO REMEMBER</footer>
-    <div id="scroll-crew" aria-hidden="true"><div class="scroll-actor crew-0"><span class="crew-sprite"></span></div><div class="scroll-actor crew-1"><span class="crew-sprite"></span></div><div class="scroll-actor crew-2"><span class="crew-sprite"></span></div></div>
+    <div id="scroll-crew" aria-hidden="true"><div class="scroll-actor crew-0"><div class="crew-size"><div class="crew-turn"><div class="crew-facing"><span class="crew-art crew-white" data-sheet="white"></span><span class="crew-art crew-black"></span></div><span class="wardrobe-spark">✦</span></div></div></div><div class="scroll-actor crew-1"><div class="crew-size"><div class="crew-turn"><div class="crew-facing"><span class="crew-art crew-white" data-sheet="white"></span><span class="crew-art crew-black"></span></div><span class="wardrobe-spark">✦</span></div></div></div><div class="scroll-actor crew-2"><div class="crew-size"><div class="crew-turn"><div class="crew-facing"><span class="crew-art crew-white" data-sheet="white"></span><span class="crew-art crew-black"></span></div><span class="wardrobe-spark">✦</span></div></div></div></div>
   </main>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <noscript><style>.envelope{display:none}main{display:block!important;opacity:1!important}main .reveal{opacity:1;transform:none}</style><p class="no-script">請啟用 JavaScript 以體驗拆信動畫與行事曆功能。活動：2027/1/9 晚上 7 點，大稻埕碼頭，全白服裝。</p></noscript>

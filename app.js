@@ -31,36 +31,55 @@
   const actors = [...document.querySelectorAll('.scroll-actor')];
   const timeline = window.CrewTimeline;
   let crewFrame = 0, crewDirty = true, crewMetrics, crewPaths;
+  const actorParts = actors.map(actor => ({actor,size:actor.querySelector('.crew-size'),turn:actor.querySelector('.crew-turn'),facing:actor.querySelector('.crew-facing'),white:actor.querySelector('.crew-white'),black:actor.querySelector('.crew-black'),spark:actor.querySelector('.wardrobe-spark')}));
   function measureCrew() {
-    const rect = main.getBoundingClientRect();
-    const top = rect.top + window.scrollY;
-    const localTop = el => el.getBoundingClientRect().top + window.scrollY - top;
-    const liftRect = liftStage.getBoundingClientRect();
-    const end = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    crewMetrics = {
-      width: rect.width, size: Math.min(88, rect.width * .18), viewport: window.innerHeight,
-      letter: localTop($('letter')), details: localTop($('details')),
-      dress: localTop($('dresscode')), closing: localTop(document.querySelector('.closing')),
-      liftY: localTop(liftStage), liftX: liftRect.left - rect.left, liftWidth: liftRect.width,
-      gather: Math.min(end - 320, localTop(joinParty) + top - window.innerHeight * .55), end
-    };
-    actors.forEach(actor => actor.style.width = `${crewMetrics.size}px`);
-    crewPaths = actors.map((_, i) => timeline.build(crewMetrics, i));
-    crewDirty = false;
+    const mainRect=main.getBoundingClientRect();
+    const top=mainRect.top+window.scrollY;
+    // Exclude reveal animation transforms from measured content coordinates.
+    function box(el) {
+      let x=0,y=0,node=el;
+      while(node && node!==main){x+=node.offsetLeft||0;y+=node.offsetTop||0;node=node.offsetParent;}
+      return {x,y,w:el.offsetWidth,h:el.offsetHeight};
+    }
+    const yachtRect=document.querySelector('.yacht').getBoundingClientRect();
+    const yacht={x:yachtRect.left-mainRect.left,y:yachtRect.top-mainRect.top,w:yachtRect.width,h:yachtRect.height};
+    const svgScale=Math.min(yacht.w/560,yacht.h/280);
+    const lift=box(liftStage);
+    crewMetrics={width:mainRect.width,top,size:Math.min(82,mainRect.width*.18),viewport:window.innerHeight,
+      yacht,svgScale,svgInsetX:(yacht.w-560*svgScale)/2,svgInsetY:(yacht.h-280*svgScale)/2,
+      heroDate:box(document.querySelector('.hero-date')),letterBody:box(document.querySelector('.letter-body')),
+      signature:box(document.querySelector('.signature')),date:box(document.querySelector('.date-block')),
+      calendar:box($('calendar')),map:box($('map-link')),dressTitle:box(document.querySelector('.dress-frame h2')),
+      photo:box(document.querySelector('.outfit-guide img')),closing:box(document.querySelector('.closing')),
+      countdown:box($('countdown-wrap')),liftY:lift.y,liftX:lift.x,liftWidth:lift.w,
+      end:Math.max(1,document.documentElement.scrollHeight-window.innerHeight)};
+    actors.forEach(actor=>actor.style.width=`${crewMetrics.size}px`);
+    crewPaths=actors.map((_,i)=>timeline.build(crewMetrics,i));
+    crewDirty=false;
   }
   function renderCrew() {
-    crewFrame = 0;
-    if (!document.body.classList.contains('opened') || document.hidden) return;
-    if (crewDirty) measureCrew();
-    const scroll = window.scrollY;
-    const lift = reduceMotion.matches ? 1 : timeline.ease(timeline.clamp((scroll - (crewMetrics.end - 145)) / 145));
-    joinButton.style.transform = `translateY(${(1 - lift) * 62}px)`;
-    joinParty.style.setProperty('--lift-progress', lift);
-    actors.forEach((actor, i) => {
-      const state = timeline.sample(crewPaths[i], reduceMotion.matches ? crewMetrics.end : scroll);
-      actor.style.transform = `translate3d(${state.x}px,${state.y}px,0) rotate(${state.angle}deg) scale(${state.scale})`;
-      actor.querySelector('.crew-sprite').style.backgroundPositionY = `${state.pose * 50}%`;
-      actor.dataset.action = state.mode;
+    crewFrame=0;
+    if(!document.body.classList.contains('opened')||document.hidden)return;
+    if(crewDirty)measureCrew();
+    const scroll=window.scrollY;
+    const lift=reduceMotion.matches?1:timeline.ease(timeline.clamp((scroll-(crewMetrics.end-145))/145));
+    joinButton.style.transform=`translateY(${(1-lift)*62}px)`;
+    joinParty.style.setProperty('--lift-progress',lift);
+    actorParts.forEach((parts,i)=>{
+      const state=timeline.sample(crewPaths[i],reduceMotion.matches?crewMetrics.end:scroll,i);
+      parts.actor.style.transform=`translate3d(${state.x}px,${state.y}px,0)`;
+      parts.size.style.transform=`scale(${state.scale})`;
+      parts.turn.style.transform=`rotate(${state.angle}deg)`;
+      parts.facing.style.transform=`scaleX(${state.mirror*state.turn})`;
+      parts.white.dataset.sheet=state.pose.sheet;
+      parts.white.style.backgroundPositionY=`${state.pose.row/(state.pose.sheet==='white'?3:2)*100}%`;
+      parts.white.style.opacity=1-state.black;
+      parts.black.style.backgroundPositionY=`${state.blackRow*50}%`;
+      parts.black.style.opacity=state.black;
+      parts.spark.style.opacity=state.spark;
+      parts.actor.dataset.action=state.mode;
+      parts.actor.dataset.pose=`${state.pose.sheet}-${state.pose.row}`;
+      parts.actor.dataset.outfit=state.black>.95?'black':state.black<.05?'white':'changing';
     });
   }
   function scheduleCrew() { if (!crewFrame) crewFrame = requestAnimationFrame(renderCrew); }
@@ -71,6 +90,7 @@
   reduceMotion.addEventListener('change', invalidateCrew);
   if ('ResizeObserver' in window) new ResizeObserver(invalidateCrew).observe(main);
   document.fonts?.ready.then(invalidateCrew);
+  window.addEventListener('load', invalidateCrew);
 
   document.querySelectorAll('[data-text]').forEach(el => {
     const value = config[el.dataset.text];

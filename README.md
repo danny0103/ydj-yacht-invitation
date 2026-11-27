@@ -30,7 +30,7 @@
 5. 用手機開啟正式網址測試拆信、地圖與行事曆，再分享給朋友。
 
 無須 npm install、建置或後端服務。所有資產使用相對路徑，可放在 GitHub Pages 的專案子路徑。
-GitHub Free 通常使用公開 repository；發布的邀請函為公開網址。這個交付包尚未建立 repository 或上線。
+GitHub Free 通常使用公開 repository；發布的邀請函為公開網址。目前已發布於 https://danny0103.github.io/ydj-yacht-invitation/ 。
 
 官方說明：https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site
 
@@ -49,3 +49,18 @@ Google Fonts 用於中英文字體；無網路時有系統字體替代。無影�
 
 已檢查 JavaScript 語法、檔案引用、活動時區與行事曆內容，以及拆信／重播狀態邏輯。
 此工作階段的本機瀏覽器連線受限，尚未完成實際瀏覽器畫面與真機觸控驗證。請依上方方式開啟查看。
+
+
+## 人物捲動動畫
+
+`scroll-crew.js` 控制每一段位置、動作、黑白衣服與指向；`app.js` 量測網頁上的船、日期、按鈕及照片位置，捲動時更新人物。人物動作不使用時間循環，因此往回捲動會倒轉；雙手抬起只出現在頁尾參加按鈕。
+
+人物素材位於 `assets/crew-white-actions.webp`（坐姿、側指、下指、跑步）、`assets/crew-black-actions.webp`（站、坐、跳）、`assets/crew-classic.webp`（招手、跳舞、最後抬起）。每張圖由左到右都是亞亞、Danny、Jonathan。
+
+驗證動畫場景、黑白換裝、只在結尾抬手及倒轉行為：
+
+```powershell
+node tests/scroll-crew.test.cjs
+```
+
+「同意參加」開啟 `config.js` 的 LINE 群組連結，不會自行記錄報名資料。
