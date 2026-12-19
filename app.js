@@ -106,11 +106,10 @@
     $('hero-year').textContent = $('detail-year').textContent = parts.year;
     $('hero-weekday').textContent = $('detail-weekday').textContent = format({ weekday: 'long' });
     $('detail-date').textContent = parts.month + '.' + parts.day;
-    const hour = Number(parts.hour);
-    $('detail-time').textContent = (hour >= 18 ? '晚上 ' : hour >= 12 ? '下午 ' : '上午 ') + (hour % 12 || 12) + ':' + parts.minute;
+    $('detail-time').textContent = parts.hour + ':' + parts.minute + ' 集合';
     document.title = 'A Night on the Water｜' + config.title;
   }
-  $('map-link').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(config.venue);
+  $('map-link').href = config.mapUrl || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(config.venue);
   if (config.rsvpUrl) {
     try {
       const url = new URL(config.rsvpUrl);
